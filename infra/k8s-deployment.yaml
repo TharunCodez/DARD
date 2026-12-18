@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dard-backend
+  labels:
+    app: dard-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dard-backend
+  template:
+    metadata:
+      labels:
+        app: dard-backend
+    spec:
+      containers:
+        - name: backend
+          image: dard/backend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          env:
+            - name: MINIO_DATA_DIR
+              value: /data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dard-backend
+spec:
+  selector:
+    app: dard-backend
+  ports:
+    - protocol: TCP
+      port: 8000
+      targetPort: 8000
+  type: ClusterIP

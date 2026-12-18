@@ -1,0 +1,14 @@
+fastapi==0.95.2
+uvicorn==0.23.2
+
+cryptography==42.0.5
+python-dotenv==1.0.0
+requests==2.31.0
+sqlalchemy==2.0.20
+psycopg2-binary==2.9.7
+python-jose==3.3.0
+passlib[bcrypt]==1.7.4
+pydantic==1.10.12
+boto3==1.28.66
+
+python-multipart==0.0.6

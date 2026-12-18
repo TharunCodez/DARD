@@ -1,0 +1,37 @@
+services:
+
+  backend:
+    build:
+      context: ./backend
+    container_name: dard-backend
+    image: dard/backend:latest
+    ports:
+      - "8000:8000"
+    environment:
+      - MINIO_DATA_DIR=/tmp/dard_storage
+    volumes:
+      - dard_data:/tmp/dard_storage
+
+  nlp:
+    build:
+      context: ./nlp-service
+    container_name: dard-nlp
+    image: dard/nlp:latest
+    ports:
+      - "8100:8100"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+    depends_on:
+      - backend
+
+
+volumes:
+  dard_data:
